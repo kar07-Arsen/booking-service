@@ -28,4 +28,4 @@ jobs:
         env:
           DATABASE_URL: sqlite+pysqlite:///:memory:
           SECRET_KEY: test-secret
-        run: pytest -q
+        run: pytest -q# trigger rebuild
