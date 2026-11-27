@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   test:
@@ -26,6 +26,6 @@ jobs:
 
       - name: Run tests
         env:
-          DATABASE_URL: sqlite+pysqlite:///:memory:
-          SECRET_KEY: test-secret
+          DATABASE_URL: "sqlite+pysqlite:///:memory:"
+          SECRET_KEY: "test-secret"
         run: pytest -q
