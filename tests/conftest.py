@@ -1,4 +1,5 @@
 import os
+from unittest.mock import patch
 
 os.environ.setdefault(
     "DATABASE_URL",
@@ -14,6 +15,13 @@ from sqlalchemy.pool import StaticPool
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
+
+
+@pytest.fixture(scope="function", autouse=True)
+def mock_celery():
+    # Мокаем вызов .delay(), чтобы Celery не пытался подключиться к Redis во время тестов
+    with patch("app.tasks.notifications.send_booking_notification.delay") as mock_delay:
+        yield mock_delay
 
 
 @pytest.fixture(scope="function")
